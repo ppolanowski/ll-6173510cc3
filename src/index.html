@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#f9efed">
 <title>Prolog – Prawo i Finanse | Gdańsk Jasień i online</title>
-<meta name="description" content="Prawo, księgowość i podatki dla firm. Gdańsk Jasień i online. Poznaj zespół, porównaj ceny i umów konsultację.">
+<meta name="description" content="Prawo, księgowość i podatki dla firm. Gdańsk Jasień i online. Poznaj zespół, sprawdź ceny i umów konsultację.">
 <link rel="icon" href="img/prolog.png">
 <link rel="preload" as="font" href="fonts/cormorantgaramond.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/lora.woff2" type="font/woff2" crossorigin>
@@ -26,7 +26,6 @@
 
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
-body{counter-reset:chapter}
 a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
 img,picture{display:block;width:100%;height:auto}
 button{background:none;border:none;color:inherit;cursor:pointer}
@@ -46,7 +45,7 @@ em{font-weight:550}
 .lead{max-width:38rem;text-align:center;margin:-1.25rem auto 2.4rem;text-wrap:balance;color:var(--muted);font-size:1.07rem}
 .note{font-size:.93rem;color:var(--muted)}
 
-header{position:sticky;top:0;z-index:5;height:var(--hh);background:var(--bg);border-bottom:3px double var(--gold)}
+header{position:sticky;top:0;z-index:5;height:var(--hh);background:var(--bg);border-bottom:1px solid var(--edge)}
 header .wrap,footer .wrap,nav ul,.acts{display:flex;align-items:center;justify-content:space-between;gap:var(--gap)}
 header .wrap{height:100%}
 .logo{display:block;width:fit-content;font-size:2.8rem;line-height:.94;text-decoration:none;text-align:center;font-weight:700;letter-spacing:-.045em}
@@ -70,11 +69,9 @@ header .btn{min-height:3rem;padding:.75rem 1.3rem;font-size:.95rem}
 
 main>section{padding:var(--space) 0}
 .alt{background:var(--rose)}
-main>section:not(.hero,.band,.legal){counter-increment:chapter}
-main>section:not(.band,.legal) h2:before{content:'—  ' counter(chapter,upper-roman) '  —';display:block;font:600 1rem/1.2 Prolog,Druk,Georgia,serif;letter-spacing:.15em;margin-bottom:.75rem;color:var(--bronze)}
 
 .hero{isolation:isolate;position:relative;overflow:hidden;text-align:center;padding:clamp(4.5rem,7.4vw,8rem) 0;background:var(--bg)}
-.hero:before,.hero:after{position:absolute;z-index:-1;content:'';inset:auto auto -3% -2%;width:min(30vw,30rem);aspect-ratio:510/666;background:url(img/rycina.webp) left bottom/contain no-repeat;opacity:.38;transform-origin:bottom left}
+.hero:before,.hero:after{position:absolute;z-index:-1;content:'';inset:auto auto -3% -2%;width:min(30vw,30rem);aspect-ratio:510/666;background:url(img/rycina.webp) left bottom/contain no-repeat;opacity:.28;transform-origin:bottom left}
 .hero:after{inset:auto -2% -3% auto;transform-origin:bottom center;scale:-1 1}
 .kicker{letter-spacing:.2em}
 .kicker span,.offer span{padding:0 .4rem;color:var(--gold)}
@@ -88,19 +85,18 @@ h1{font-size:clamp(4.4rem,9.3vw,9.6rem);letter-spacing:-.047em;margin:1.2rem aut
 
 .grid,.steps,.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .g2,.contact{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card,.sheet,.team-photo picture,fieldset{border:15px solid transparent;border-image:url(img/rama.webp) 48 round;background:var(--paper);padding:clamp(1.2rem,2.2vw,2rem)}
-.g2 h3{margin-bottom:1rem}
+/* Prolog · delikatna oprawa */
+.g2,.pol,fieldset{background:var(--paper);outline:1px solid #c5a873;outline-offset:-.6rem}
+.g2{padding:clamp(2rem,4vw,4rem);gap:2.5rem 6%;grid-template-columns:1.2fr 1fr}
+.g2 h3{margin:0 0 .85rem}
 .g2 ul{list-style:none;padding:0;line-height:1.55}
-.g2 li{position:relative;padding-left:1rem;break-inside:avoid;margin:.28rem 0}
-.g2 li:before{content:'';position:absolute;top:.64em;left:.04em;width:.3rem;aspect-ratio:1;transform:rotate(45deg);background:var(--gold)}
-.g2 li:first-child{margin-top:0}
-.g2 li:last-child{margin-bottom:0}
-.two{columns:2;column-gap:1rem}
+.g2 li{break-inside:avoid;padding:.15rem 0}
+.two{columns:2;column-gap:1.4rem}
 
 .why,footer{background:var(--green);color:var(--paper);text-align:center}
 .why h2,.why .more,.why p:first-of-type,footer .logo{color:inherit}
 .why h2{font:500 1rem/1.6 Tekst,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.75rem}
-main>section.why:not(.band,.legal) h2:before,footer .logo small{color:#e2c99a!important}
+footer .logo small{color:#e2c99a}
 .why p:first-of-type{font-size:clamp(2rem,3.1vw,3rem);max-width:23em;line-height:1.19;margin:auto}
 .why em{color:#f2d6a5}
 .why p+p{max-width:38rem;margin:1.7rem auto 1rem;text-wrap:balance;color:#f8e9df}
@@ -116,36 +112,29 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 .steps br{display:none}
 .band{background:var(--paper);padding:0;display:grid;grid-template-columns:55% 45%;align-items:center;text-align:center}
 .band picture{height:100%;overflow:hidden}
-.band img{height:100%;object-fit:cover}
+.band img{height:100%;aspect-ratio:54/25;object-fit:cover}
 .band>div{padding:3rem 1rem}
 .band h2{margin-bottom:1rem}
 .band .more{margin-top:1rem}
 
 .team{display:grid;grid-template-columns: .79fr 1.21fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
-.team-photo picture{padding:0}
+.team-photo picture{padding:.5rem;outline:1px solid var(--gold);outline-offset:-1px}
 .cap2{display:flex;justify-content:space-between;font-size:.87rem;color:var(--muted);padding-top:.75rem}
-.person{background:none;padding:0;border:0}
 .person+.person{margin-top:2rem}
 .person .tag{margin:.65rem 0;color:var(--bronze);font-size:.82rem;text-wrap:balance}
 .spec{font-weight:600;margin-bottom:.6rem}
 .person p:last-child{color:var(--muted)}
 
-.sheet{padding-block:.8rem}
-.cennik{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;line-height:1.55}
-.cennik th{text-align:left}
-.cennik th,.cennik td{padding:1.25rem .8rem}
-.cennik th:first-child{padding-left:0;width:25%}
-.cennik td:last-child{padding-right:0}
-.cennik tr+tr{border-top:1px dotted var(--edge)}
-.cennik thead{color:var(--green);border-bottom:1px solid var(--gold)}
-.cennik .c,.cennik thead th:is(:nth-child(2),:nth-child(3)){white-space:nowrap;text-align:right}
-.cennik s{display:block;color:var(--muted);font-size:.9em}
-.b{color:var(--green);font-weight:600}
-.cennik .z{width:42%;font-size:.94rem;color:var(--muted)}
-.cennik th span{display:block;font-weight:400}
-.sheet+.note{text-align:center;margin-top:1rem}
-
-fieldset{max-width:46rem;min-inline-size:0;margin:auto;padding-block:2rem;text-align:center}
+#cennik .wrap{max-width:51rem}
+#cennik h2{margin-bottom:1.1rem}
+#cennik .lead{margin:0 auto 2rem}
+.cennik{margin:0;line-height:1.42}
+.cennik>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.45rem 1.5rem;padding:1.35rem 0;border-top:1px solid #c8ae96}
+.cennik dt,.cennik dd{margin:0;color:var(--green);font-size:1.16rem;font-weight:600}
+.cennik dd{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.cennik dd.detail{grid-column:1/-1;color:var(--muted);font-size:.98rem;font-weight:400;line-height:1.6;white-space:normal;text-wrap:pretty}
+.cennik>div:last-child{border-bottom:1px solid #c8ae96}
+fieldset{border:0;max-width:46rem;min-inline-size:0;margin:auto;padding:2.4rem 1.5rem;text-align:center}
 .choices{display:flex;justify-content:center;gap:1.5rem;letter-spacing:.02em;text-transform:none;font-size:1rem}
 .choices label{cursor:pointer;position:relative;display:flex;align-items:center;gap:.45rem;padding:.5rem 0}
 .choices input{margin:0;accent-color:var(--green);width:1rem;height:1rem}
@@ -156,8 +145,8 @@ fieldset{max-width:46rem;min-inline-size:0;margin:auto;padding-block:2rem;text-a
 fieldset:has(input:checked) .option{display:none}
 fieldset:has([value="0"]:checked) .o0,fieldset:has([value="1"]:checked) .o1,fieldset:has([value="2"]:checked) .o2{display:block}
 
-#blog .grid{grid-template-rows:auto auto auto auto;gap:1.1rem var(--gap)}
-#blog .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:1.8rem;border:0;position:relative}
+#blog .grid{grid-template-rows:auto auto auto auto;gap:.85rem 4%}
+#blog .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:.75rem 0;position:relative}
 #blog h3{font-size:clamp(1.62rem,2vw,2rem);line-height:1.15}
 #blog .more{align-self:end;width:fit-content;position:static;text-decoration:underline;text-decoration-color:var(--gold)}
 #blog .more:after{display:none}
@@ -185,33 +174,31 @@ footer .wrap{flex-wrap:wrap}
 .pol ul,.pol ol{padding-left:1.3rem}
 .pol li+li{margin-top:.45rem}
 .pol p+p,.pol .note{margin-top:1.4rem}
-.pol .note{padding-top:1.25rem;border-top:3px double var(--edge)}
+.pol .note{padding-top:1.25rem;border-top:1px solid var(--edge)}
 .pol .btn{font-size:1rem}
 .pol>p:last-child{text-align:center;margin-top:2rem}
 
 @media(max-width:1060px){.steps{grid-template-columns:1fr 1fr;gap:2rem}
 .two{columns:auto}
+.g2{grid-template-columns:1fr 1fr;gap:2rem 6%}
 .g2 .card:first-child{grid-row:span 2}
 .g2 .card:last-child{grid-column:span 2}
 .g2 .card:last-child ul{display:flex;gap:1rem;justify-content:space-between}
-.g2 li{margin:0;padding-block:.12rem}
-.g2 li:before{top:.75em}
-#blog .card{padding:1.3rem}
 .team{grid-template-columns: .83fr 1.17fr}
 .wrap{width:92%}
 .hero:before,.hero:after{width:25vw}
 .hero p{max-width:60vw}
 }
 
-@media(max-width:900px){.sheet{padding:1rem}
-.cennik .z{width:auto}
+@media(max-width:900px){
 .team{grid-template-columns:1fr}
 .team-photo{max-width:22rem;margin:auto}
 .team-list{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .person+.person{margin:0}
 .grid:not(.g2){grid-template-columns:1fr}
-#blog .card{padding:1.6rem;gap:.75rem}
-.cennik th,.cennik td{padding:.9rem .5rem}
+#blog .grid{gap:0}
+#blog .card{padding:1.5rem 0;gap:.65rem;grid-template-rows:auto;grid-row:auto;border-top:1px solid var(--edge)}
+#blog .card:last-child{padding-bottom:0}
 }
 
 @media(max-width:820px){:root{--hh:4.7rem}
@@ -237,17 +224,8 @@ nav .nav-cta{display:flex}
 .hero .acts{gap:1rem}
 .contact a{font-size:1.85rem}
 .steps{column-gap:1rem}
-.cennik,.cennik tbody{display:block}
-.cennik thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.cennik tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:.85rem .4rem;padding:1.25rem 0}
-.cennik th:first-child,.cennik .z{grid-column:span 2;width:auto}
-.cennik th:first-child{font-size:1.1rem}
-.cennik td,.cennik th{padding:0}
-.cennik .c{text-align:left}
-.cennik .c:before{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
-.cennik .n:before{content:'Netto'}
-.cennik .b:before{content:'Brutto'}
-.sheet{padding-block:0}
+.cennik>div{column-gap:1rem}
+.cennik dt,.cennik dd{font-size:1.05rem}
 .band{grid-template-columns:1fr}
 .band picture{height:auto}
 .band img{aspect-ratio:2.16;height:auto}
@@ -271,8 +249,12 @@ footer .wrap{flex-direction:column}
 .g2,.team-list,.contact,.steps{grid-template-columns:1fr;gap:1.35rem}
 .g2 .card:last-child{grid-column:auto}
 .g2 .card:last-child ul{display:block}
-.card,.sheet,.team-photo picture,fieldset{border-width:12px}
-.g2 li{padding-block:.2rem}
+.g2{padding:2rem 1.55rem;gap:1.85rem}
+.g2 .card:first-child{grid-row:auto}
+.g2 h3{margin-bottom:.55rem}
+.cennik>div{column-gap:.6rem;padding:1.05rem 0}
+.cennik dt,.cennik dd{font-size:1rem}
+.cennik dd.detail{font-size:.925rem}
 .steps{gap:1.6rem}
 .steps li{max-width:24rem;margin-inline:auto}
 .steps strong{margin:.4rem 0}
@@ -283,22 +265,21 @@ footer .wrap{flex-direction:column}
 .choices{flex-direction:column;gap:0;align-items:flex-start;width:fit-content;margin:auto}
 .choices label{min-height:44px}
 .cap2{font-size:.78rem}
-fieldset{padding:1.25rem .9rem}
+fieldset{padding:1.85rem 1.45rem}
 .option .btn{padding-inline:.5rem;font-size:.92rem}
-.pol{padding:1.4rem 1.1rem;font-size:1rem}
+.pol{padding:2rem 1.4rem;font-size:1rem}
 .pol .btn{padding-inline:.6rem}
 .pol h1{font-size:clamp(1.9rem,8vw,2.6rem)}
 .contact a{font-size:2rem}
 .lead{font-size:1rem}
 }
 
-@media(max-width:370px){.cennik .c{font-size:.9rem}
-.sheet{padding-inline:.7rem}
+@media(max-width:370px){
+.g2,.pol,fieldset{outline-offset:-.35rem;padding-inline:1.1rem}
 .hero p{font-size:1.05rem}
 .hero .btn{width:90%}
 .hero .offer{font-size:.86rem}
 .cap2{font-size:.72rem}
-.pol{padding-inline:.75rem}
 .pol h1{font-size:1.72rem}
 .pol a{overflow-wrap:anywhere}
 .btn{font-size:.93rem}
@@ -308,8 +289,6 @@ fieldset{padding:1.25rem .9rem}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 html{scroll-behavior:smooth}
 .btn,.more:after,.more span,nav li a:after,.burger i:before,.burger i:after{transition:transform .23s,background-color .2s}
-.band img{transition:transform 1s}
-.band picture:hover img{transform:scale(1.04)}
 .hero:before,.hero:after{animation:unfold 1.3s ease-out}
 .option,.open nav li,.open .nav-cta{animation:arrive .32s ease-out backwards}
 .open li:nth-child(2){animation-delay:.045s}
@@ -342,7 +321,7 @@ h2,h3{break-after:avoid}
 <h1>Razem <em>Lepiej</em></h1>
 <p>Cześć! Jesteśmy prawniczką i&nbsp;księgową pod jednym szyldem. Pomagamy Ci założyć firmę, zadbać o&nbsp;umowy i&nbsp;rozliczyć podatki.</p>
 <div class="acts"><a class="btn" href="#rezerwacja">Umów konsultację</a><a class="more" href="#uslugi">Zobacz usługi <span aria-hidden="true">↓</span></a></div>
-<a class="offer" href="#cennik">Pierwsza konsultacja <b>−50%</b> <span>·</span> 60 min <span>·</span> 246&nbsp;zł brutto</a>
+<a class="offer" href="#cennik">Pierwsza konsultacja <span>·</span> 60 min <span>·</span> <b>246&nbsp;zł</b></a>
 </div></section>
 <section id="uslugi" class="alt"><div class="wrap">
 <h2>W&nbsp;czym pomagamy</h2>
@@ -362,15 +341,17 @@ h2,h3{break-after:avoid}
 <p>Na wspólnej konsultacji sprawdzimy zapisy umowy i&nbsp;omówimy ich skutki podatkowe. Nie musisz dwa razy opowiadać tej samej historii.</p>
 <a class="more" href="#zespol">Poznaj nas <span aria-hidden="true">↓</span></a></div></section>
 <section class="alt"><div class="wrap">
-<div><div><h2>Jak pracujemy</h2></div></div>
+<h2>Jak pracujemy</h2>
 <ol class="steps">
 <li class="step-media"><span><strong>Ustalamy termin</strong><br><a href="#rezerwacja">Zadzwoń lub napisz.</a> Spotkamy się w&nbsp;biurze albo online.</span></li>
-<li><span><strong>Konsultacja</strong><br>Opowiadasz krótko o&nbsp;sprawie i&nbsp;co chcesz osiągnąć w&nbsp;jakim czasie, my zadajemy pytania.</span></li>
+<li><span><strong>Konsultacja</strong><br>Omawiamy Twoją sprawę, cel i&nbsp;termin.</span></li>
 <li><span><strong>Jasna wycena</strong><br>Wiesz z&nbsp;góry, ile to kosztuje.</span></li>
 <li><span><strong>Realizacja</strong><br>Zajmujemy się Twoją sprawą. Jeśli masz pytania, zadzwoń.</span></li>
 </ol></div></section>
 
-<section class="band"><picture><source type="image/avif" media="(max-width:520px)" srcset="img/jasien-maly.avif"><source type="image/avif" srcset="img/jasien-maly.avif 640w, img/jasien-panorama.avif 1180w" sizes="(max-width:820px) 100vw, 55vw"><img src="img/jasien-800.webp" width="800" height="534" alt="Gdańsk Jasień z lotu ptaka" loading="lazy" decoding="async"></picture>
+<section class="band"><picture>
+<source type="image/avif" srcset="img/jasien-lot-864.avif 864w, img/jasien-lot-1296.avif 1296w, img/jasien-lot-1728.avif 1728w, img/jasien-lot-2160.avif 2160w" sizes="(max-width:820px) 100vw, (max-width:1100px) 650px, 55vw">
+<img src="img/jasien-lot-864.webp" srcset="img/jasien-lot-864.webp 864w, img/jasien-lot-1728.webp 1728w" sizes="(max-width:820px) 100vw, (max-width:1100px) 650px, 55vw" width="864" height="400" alt="Gdańsk Jasień z lotu ptaka" loading="lazy" decoding="async"></picture>
 <div><h2>Gdańsk Jasień</h2><p>ul. Łosia 1, 80-175&nbsp;Gdańsk<br>Od poniedziałku do piątku, 10:00–18:00</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%81osia%201%2C%2080-175%20Gda%C5%84sk">Zobacz na mapie ↗</a></div></section>
 <section id="zespol"><div class="wrap">
 <h2>Zespół</h2>
@@ -384,24 +365,26 @@ h2,h3{break-after:avoid}
 
 <section id="cennik" class="alt"><div class="wrap">
 <h2>Cennik</h2>
-<p class="lead">Ceny orientacyjne. Dokładną wycenę dostajesz po konsultacji, zanim cokolwiek zaczniemy.</p>
-<div class="sheet"><table class="cennik">
-<thead><tr><th scope="col">Usługa</th><th scope="col">Netto</th><th scope="col">Brutto</th><th scope="col">Zakres / warunki</th></tr></thead>
-<tbody>
-<tr class="hl"><th scope="row">Pierwsza konsultacja <span>(diagnoza)</span></th><td class="c n"><s>400&nbsp;zł</s> <strong>200&nbsp;zł</strong></td><td class="c b"><s>492&nbsp;zł</s> <strong>246&nbsp;zł</strong></td><td class="z">60 min. Zniżka 50% na start – analiza sytuacji i&nbsp;plan działania.</td></tr>
-<tr><th scope="row">Kolejna konsultacja</th><td class="c n">300&nbsp;zł</td><td class="c b">369&nbsp;zł</td><td class="z">60 min. Bieżące doradztwo prawne lub podatkowe.</td></tr>
-<tr><th scope="row">Konsultacja 2 w&nbsp;1 <span>(prawo i&nbsp;podatki)</span></th><td class="c n">550&nbsp;zł</td><td class="c b">676,50&nbsp;zł</td><td class="z">60 min. Wspólna analiza Wiktorii i&nbsp;Ewy dla firm i&nbsp;spółek.</td></tr>
-<tr><th scope="row">Weryfikacja dokumentacji&nbsp;AI</th><td class="c n">od 50&nbsp;zł</td><td class="c b">od 61,50&nbsp;zł</td><td class="z">Sprawdzamy umowę lub inny dokument przygotowany z&nbsp;pomocą AI. Poprawiamy błędy i&nbsp;wskazujemy ryzykowne zapisy.</td></tr>
-<tr><th scope="row">Przygotowanie lub analiza umowy</th><td class="c n">od 500&nbsp;zł</td><td class="c b">od 615&nbsp;zł</td><td class="z">Wycena po 15-minutowym przeglądzie. W&nbsp;cenie 1 tura poprawek.</td></tr>
-</tbody></table></div>
-<p class="note">Brutto = netto + 23% VAT.</p>
+<p class="lead">Wszystkie ceny zawierają VAT. Dokładną wycenę ustalamy przed rozpoczęciem pracy.</p>
+<dl class="cennik">
+<div><dt>Pierwsza konsultacja</dt><dd>246&nbsp;zł</dd>
+<dd class="detail">60 min. Omawiamy Twoją sytuację i&nbsp;ustalamy plan działania.</dd></div>
+<div><dt>Kolejna konsultacja</dt><dd>369&nbsp;zł</dd>
+<dd class="detail">60 min. Odpowiadamy na pytania prawne lub podatkowe.</dd></div>
+<div><dt>Prawo i&nbsp;podatki</dt><dd>676,50&nbsp;zł</dd>
+<dd class="detail">60 min. Wspólna konsultacja z&nbsp;Wiktorią i&nbsp;Ewą dla firm i&nbsp;spółek.</dd></div>
+<div><dt>Sprawdzenie dokumentu z&nbsp;AI</dt><dd>od 61,50&nbsp;zł</dd>
+<dd class="detail">Wskazujemy ryzykowne zapisy i&nbsp;poprawiamy błędy w&nbsp;tekście przygotowanym z&nbsp;pomocą AI.</dd></div>
+<div><dt>Przygotowanie lub analiza umowy</dt><dd>od 615&nbsp;zł</dd>
+<dd class="detail">Po 15 minutach przeglądu podajemy wycenę. Cena obejmuje jedną turę poprawek.</dd></div>
+</dl>
 </div></section>
 
 <section id="rezerwacja"><div class="wrap"><h2>Umów konsultację</h2>
 <p class="lead">Wybierz temat. Zadzwoń lub zaproponuj termin w&nbsp;wiadomości. Potwierdzimy go telefonicznie lub mailowo.</p>
 <fieldset><legend class="sr">Temat konsultacji</legend><div class="choices"><label><input type="radio" name="temat" value="0" checked><span>Prawo</span></label><label><input type="radio" name="temat" value="1"><span>Księgowość</span></label><label><input type="radio" name="temat" value="2"><span>Oba tematy</span></label></div><div aria-live="polite"><div class="option o0"><h3>Wiktoria Szachta</h3><p>Umowy, prawo AI, start-upy i&nbsp;optymalizacja.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20prawo&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
 <div class="option o1"><h3>Ewa Szachta</h3><p>Podatki, rozliczenia, kadry i&nbsp;płace.</p><div class="acts"><a class="btn" href="tel:+48537084072">Zadzwoń: 537&nbsp;084&nbsp;072</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20ksi%C4%99gowo%C5%9B%C4%87&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
-<div class="option o2"><h3>Wiktoria i&nbsp;Ewa</h3><p>Wspólna konsultacja z&nbsp;Wiktorią i&nbsp;Ewą. 60 min, 676,50&nbsp;zł brutto.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20oba%20tematy&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
+<div class="option o2"><h3>Wiktoria i&nbsp;Ewa</h3><p>Prawo i&nbsp;podatki. 60 min, 676,50&nbsp;zł.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20oba%20tematy&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
 </div></fieldset></div></section>
 <section id="blog" class="alt"><div class="wrap">
 <h2>Blog</h2>
@@ -417,7 +400,7 @@ h2,h3{break-after:avoid}
 <div><h3>Ewa Szachta</h3><p>Prawo, księgowość i&nbsp;podatki</p><a href="tel:+48537084072">537&nbsp;084&nbsp;072</a><a class="save" download href="ewa-szachta.vcf" aria-label="Zapisz kontakt: Ewa Szachta">Zapisz kontakt ↓</a></div></div>
 <a class="email" href="mailto:kontakt.prolog@proton.me">kontakt.prolog@proton.me</a><p>Pon.–pt. 10:00–18:00<br>ul. Łosia 1, 80-175&nbsp;Gdańsk · online</p></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#top">Prolog<small>Prawo i Finanse</small></a><p>© 2026 T-One · NIP 9571122238<br>ul. Łosia 1, 80-175 Gdańsk</p><a href="polityka-prywatnosci.html">Polityka prywatności</a></div><p class="credits">Jasień: Andrzej Otrębski, Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · zdjęcie kadrowane</p></footer>
+<footer><div class="wrap"><a class="logo" href="#top">Prolog<small>Prawo i Finanse</small></a><p>© 2026 T-One · NIP 9571122238<br>ul. Łosia 1, 80-175 Gdańsk</p><a href="polityka-prywatnosci.html">Polityka prywatności</a></div><p class="credits"><a href="https://commons.wikimedia.org/wiki/File:Gdansk_Jasien_aerial_1.jpg">Jasień: Andrzej Otrębski</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · kadr, korekta barw i&nbsp;ostrości</p></footer>
 <script>
 const toggle=document.querySelector('.burger'),menu=document.querySelector('nav'),mobile=matchMedia('(max-width:820px)');
 function show(open){
