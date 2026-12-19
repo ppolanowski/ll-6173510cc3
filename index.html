@@ -396,6 +396,17 @@ html{scroll-behavior:smooth}
 h2,h3{break-after:avoid}
 }
 
+/* Prolog 2026-12-19: pierwszy ekran */
+@media screen{
+ .hero{min-height:calc(100vh - var(--hh));min-height:calc(100dvh - var(--hh));display:grid;align-items:center;padding-block:clamp(1rem,4vh,3rem)}
+ .hero:before,.hero:after{max-width:37vh}
+}
+@media screen and (max-width:660px) and (min-height:680px){
+ .hero h1{margin-block:3.3svh}
+ .hero .offer{margin-top:2.6svh}
+ .hero .acts{margin-top:1.6svh;gap:2svh}
+ .hero:before,.hero:after{width:min(36vw,12rem)}
+}
 </style></head>
 <body><a class="skip" href="#top">Przejdź do treści</a><header><div class="wrap">
 <a class="logo" href="#top">Prolog<small>Prawo i Finanse</small></a>
