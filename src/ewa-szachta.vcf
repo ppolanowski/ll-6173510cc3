@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Szachta;Ewa;;;
+FN:Ewa Szachta
+ORG:Prolog – Prawo i Finanse
+TITLE:Prawo i księgowość
+TEL;TYPE=CELL,WORK:+48537084072
+EMAIL;TYPE=WORK:kontakt.prolog@proton.me
+ADR;TYPE=WORK:;;ul. Łosia 1;Gdańsk;;80-175;Polska
+END:VCARD
