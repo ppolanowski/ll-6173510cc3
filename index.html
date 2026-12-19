@@ -25,11 +25,12 @@
 :root{--bg:#f9efed;--paper:#fffaf6;--rose:#f1dfda;--ink:#39281f;--muted:#694f43;--gold:#ab8547;--bronze:#78552d;--green:#183f30;--edge:#d7bca7;--space:clamp(3.2rem,6vw,6rem);--hh:5.8rem;--gap:clamp(1rem,2vw,2rem);scroll-padding-top:var(--hh);background:var(--bg);color:var(--ink);font:100%/1.65 Tekst,Georgia,serif;font-variant-numeric:lining-nums}
 
 *{box-sizing:border-box}
+body{overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
 a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
 img,picture{display:block;width:100%;height:auto}
-button{background:none;border:none;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,.choices label:focus-within{outline:3px solid #995b18;outline-offset:4px}
+button{font:inherit;letter-spacing:inherit;background:none;border:none;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,.choices label:has(:focus-visible){outline:3px solid #995b18;outline-offset:4px}
 .wrap{width:min(72rem,90%);margin:auto}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .skip:focus{position:fixed;top:.6rem;left:1rem;padding:1rem;background:white;z-index:10}
@@ -48,8 +49,10 @@ em{font-weight:550}
 header{position:sticky;top:0;z-index:5;height:var(--hh);background:var(--bg);border-bottom:1px solid var(--edge)}
 header .wrap,footer .wrap,nav ul,.acts{display:flex;align-items:center;justify-content:space-between;gap:var(--gap)}
 header .wrap{height:100%}
+header a{flex-shrink:0}
+nav li{flex-shrink:0}
 .logo{display:block;width:fit-content;font-size:2.8rem;line-height:.94;text-decoration:none;text-align:center;font-weight:700;letter-spacing:-.045em}
-.logo small{display:block;margin-top:.38rem;font-size:.67rem;letter-spacing:.18em}
+.logo small{display:block;margin-top:.38rem;font-size:.67rem;letter-spacing:.14em}
 nav ul{padding:0;list-style:none;gap:clamp(1.3rem,2.6vw,2.5rem)}
 nav a,.more{display:inline-block;text-decoration:none;font-weight:500;padding:.55rem 0;color:var(--green)}
 nav li a,.more{position:relative}
@@ -58,7 +61,7 @@ nav li a:after,.more:after{content:'';position:absolute;inset:auto 0 .36rem;heig
 .more:hover:after{transform:scaleX(.55)}
 .more span{display:inline-block;margin-left:.45rem}
 .more:hover span{transform:translateY(.2em)}
-.burger,nav .nav-cta{display:none}
+.quick,.burger,nav .nav-cta{display:none}
 
 .acts{justify-content:center;flex-wrap:wrap;gap:1.25rem 2rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:3.35rem;padding:.85rem 1.65rem;line-height:1.4;background:var(--green);color:var(--paper);font-weight:500;text-decoration:none;border:1px solid var(--green);outline:1px solid #c9ab72;outline-offset:-5px}
@@ -78,10 +81,11 @@ main>section{padding:var(--space) 0}
 h1{font-size:clamp(4.4rem,9.3vw,9.6rem);letter-spacing:-.047em;margin:1.2rem auto 1.65rem;line-height:1}
 .hero em{color:#805830}
 .hero p{font-size:clamp(1.125rem,1.55vw,1.38rem);max-width:29em;margin:auto;text-wrap:balance}
-.hero .acts{margin:2.2rem auto 1.75rem}
-.offer{font-size:.95rem;color:var(--muted);text-decoration:none}
+.hero .acts{margin:1rem auto 0}
+.offer{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:44px;margin:1.15rem auto 0;font-size:1rem;color:var(--muted);text-decoration:none}
 .offer:hover{text-decoration:underline}
-.offer b{color:var(--green)}
+.offer b{color:var(--green);white-space:nowrap}
+.offer span{padding:0 .6em}
 
 .grid,.steps,.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .g2,.contact{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -89,6 +93,13 @@ h1{font-size:clamp(4.4rem,9.3vw,9.6rem);letter-spacing:-.047em;margin:1.2rem aut
 .g2,.pol,fieldset{background:var(--paper);outline:1px solid #c5a873;outline-offset:-.6rem}
 .g2{padding:clamp(2rem,4vw,4rem);gap:2.5rem 6%;grid-template-columns:1.2fr 1fr}
 .g2 h3{margin:0 0 .85rem}
+.g2 button{display:flex;gap:.45rem;align-items:center;justify-content:space-between;width:100%;padding:.9rem 0;text-align:left}
+.g2 button:after,summary:after{content:"";width:1rem;height:1rem;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;color:var(--bronze);flex:none}
+.g2 [aria-expanded=true]:after,details[open] summary:after{background-size:100% 1.5px,0 0}
+summary{display:flex;align-items:center;gap:.7rem;min-height:44px;width:fit-content;color:var(--green);font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.35em}
+summary::-webkit-details-marker{display:none}
+summary:after{width:.8rem;height:.8rem}
+.person details p{margin-top:.65rem}
 .g2 ul{list-style:none;padding:0;line-height:1.55}
 .g2 li{break-inside:avoid;padding:.15rem 0}
 .two{columns:2;column-gap:1.4rem}
@@ -123,25 +134,31 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 .person+.person{margin-top:2rem}
 .person .tag{margin:.65rem 0;color:var(--bronze);font-size:.82rem;text-wrap:balance}
 .spec{font-weight:600;margin-bottom:.6rem}
-.person p:last-child{color:var(--muted)}
+.person details{color:var(--muted)}
 
 #cennik .wrap{max-width:51rem}
 #cennik h2{margin-bottom:1.1rem}
 #cennik .lead{margin:0 auto 2rem}
 .cennik{margin:0;line-height:1.42}
 .cennik>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.45rem 1.5rem;padding:1.35rem 0;border-top:1px solid #c8ae96}
+.cennik dt{text-wrap:balance}
 .cennik dt,.cennik dd{margin:0;color:var(--green);font-size:1.16rem;font-weight:600}
 .cennik dd{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .cennik dd.detail{grid-column:1/-1;color:var(--muted);font-size:.98rem;font-weight:400;line-height:1.6;white-space:normal;text-wrap:pretty}
 .cennik>div:last-child{border-bottom:1px solid #c8ae96}
 fieldset{border:0;max-width:46rem;min-inline-size:0;margin:auto;padding:2.4rem 1.5rem;text-align:center}
-.choices{display:flex;justify-content:center;gap:1.5rem;letter-spacing:.02em;text-transform:none;font-size:1rem}
-.choices label{cursor:pointer;position:relative;display:flex;align-items:center;gap:.45rem;padding:.5rem 0}
-.choices input{margin:0;accent-color:var(--green);width:1rem;height:1rem}
-.choices input:checked+span{color:var(--green);text-decoration:underline;text-underline-offset:.4em}
-.option{margin-top:1.5rem}
-.option p{margin:.6rem 0 1.5rem}
-.option .acts{gap:1rem}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));letter-spacing:0;text-transform:none;font-size:1rem;line-height:1.25;margin:auto;max-width:35rem;color:var(--green);border:1px solid var(--gold)}
+.choices label{cursor:pointer;position:relative;display:grid;min-height:48px}
+.choices label+label{border-left:1px solid var(--gold)}
+.choices label:has(:focus-visible){z-index:1}
+.choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.choices span{display:grid;place-items:center;padding:.5rem .15rem;pointer-events:none}
+.choices input:checked+span{background:var(--green);color:var(--paper)}
+@media(forced-colors:active){.choices input:checked+span{outline:3px solid Highlight;outline-offset:-4px}}
+.option{margin-top:1.6rem}
+.option p{margin:.5rem auto 1.4rem;line-height:1.5;text-wrap:balance;color:var(--muted)}
+.option .acts{gap:.8rem}
+
 fieldset:has(input:checked) .option{display:none}
 fieldset:has([value="0"]:checked) .o0,fieldset:has([value="1"]:checked) .o1,fieldset:has([value="2"]:checked) .o2{display:block}
 
@@ -159,18 +176,18 @@ fieldset:has([value="0"]:checked) .o0,fieldset:has([value="1"]:checked) .o1,fiel
 .contact a.save{display:block;width:fit-content;margin:.55rem auto 0;padding:.6rem;font:500 .93rem/1.6 Tekst,Georgia,serif;color:var(--bronze);letter-spacing:0}
 .pol a[href^="tel:"]{white-space:nowrap}
 .pol ol+p{margin-top:1.4rem}
-.contact a{font-size:2rem;text-decoration-color:var(--gold)}
-.email{display:inline-block;margin-bottom:.75rem;font-weight:600;color:var(--green)}
+.contact a{display:inline-flex;align-items:center;min-height:44px;font-size:2rem;text-decoration-color:var(--gold)}
+.email{display:inline-block;padding:.65rem 0;margin-bottom:.25rem;font-weight:600;color:var(--green)}
 footer{padding:2.8rem 0;font-size:.93rem}
 footer .wrap{flex-wrap:wrap}
 .credits{font-size:.82rem;color:#e2d5c7;margin:2.4rem 1rem 0}
 
 .legal{padding-block:calc(var(--space)*.65)}
-.pol{max-width:58rem;margin:auto;padding:clamp(1.5rem,5vw,5rem);font-size:1.07rem;line-height:1.76;overflow-wrap:anywhere}
-.pol h1{font-size:clamp(2.35rem,4.3vw,3.9rem);text-align:center;margin:0 auto 1.75rem;line-height:1.04}
+.pol{max-width:54rem;margin:auto;padding:clamp(1.5rem,5vw,5rem);font-size:1.07rem;line-height:1.76;overflow-wrap:anywhere}
+.pol h1{letter-spacing:-.03em;font-size:clamp(2.35rem,4.3vw,3.9rem);text-align:center;margin:0 auto 1.75rem;line-height:1.04}
 .pol .tag{text-align:center;margin-bottom:1.25rem}
 .pol .lead{margin:0 auto 2rem}
-.pol h2{text-align:left;font-size:clamp(1.7rem,2.4vw,2.15rem);margin:2rem 0 .7rem}
+.pol h2{text-align:left;line-height:1.15;font-size:clamp(1.7rem,2.4vw,2.15rem);margin:2rem 0 .7rem}
 .pol ul,.pol ol{padding-left:1.3rem}
 .pol li+li{margin-top:.45rem}
 .pol p+p,.pol .note{margin-top:1.4rem}
@@ -180,10 +197,10 @@ footer .wrap{flex-wrap:wrap}
 
 @media(max-width:1060px){.steps{grid-template-columns:1fr 1fr;gap:2rem}
 .two{columns:auto}
-.g2{grid-template-columns:1fr 1fr;gap:2rem 6%}
+.g2{grid-template-columns:1fr 1fr;gap:1.6rem 5%}
 .g2 .card:first-child{grid-row:span 2}
 .g2 .card:last-child{grid-column:span 2}
-.g2 .card:last-child ul{display:flex;gap:1rem;justify-content:space-between}
+.g2 .card:last-child ul:not([hidden]){display:flex;gap:.45rem 1rem;justify-content:space-between;flex-wrap:wrap}
 .team{grid-template-columns: .83fr 1.17fr}
 .wrap{width:92%}
 .hero:before,.hero:after{width:25vw}
@@ -195,7 +212,7 @@ footer .wrap{flex-wrap:wrap}
 .team-photo{max-width:22rem;margin:auto}
 .team-list{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .person+.person{margin:0}
-.grid:not(.g2){grid-template-columns:1fr}
+.grid:not(.g2){grid-template-columns:1fr;max-width:39rem;margin-inline:auto}
 #blog .grid{gap:0}
 #blog .card{padding:1.5rem 0;gap:.65rem;grid-template-rows:auto;grid-row:auto;border-top:1px solid var(--edge)}
 #blog .card:last-child{padding-bottom:0}
@@ -204,7 +221,9 @@ footer .wrap{flex-wrap:wrap}
 @media(max-width:820px){:root{--hh:4.7rem}
 .wrap{width:90%}
 .logo{font-size:2.3rem}
-.logo small{font-size:.6rem}
+.logo small{font-size:.65rem;letter-spacing:.12em}
+.quick{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;color:var(--green);font-weight:500;text-decoration-color:var(--gold);text-underline-offset:.35rem}
+.open .quick{visibility:hidden}
 .burger{display:block;width:48px;height:48px;margin-right:-10px;padding:10px}
 .burger i:before,.burger i:after{content:'';display:block;width:100%;height:2px;transform:translateY(-4px);background:var(--green)}
 .burger i:after{transform:translateY(4px)}
@@ -212,8 +231,10 @@ footer .wrap{flex-wrap:wrap}
 .open .burger i:after{transform:translateY(-1px) rotate(-45deg)}
 .open{overflow:hidden}
 nav{position:fixed;inset:var(--hh) 0 0;background:var(--bg);padding:0 5% max(1.5rem,env(safe-area-inset-bottom));display:none;overflow:auto}
-.open nav{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.open nav{display:flex;flex-direction:column;gap:1.5rem;padding-top:.45rem;overscroll-behavior:contain}
+.open nav>*{flex-shrink:0;width:min(100%,36rem);margin-inline:auto}
 nav ul{display:block}
+nav li+li{border-top:1px solid var(--edge)}
 nav li a{display:block;padding:.85rem 0;font:600 2.2rem/1.25 Prolog,Druk,Georgia,serif}
 .hide-m{display:none}
 nav .nav-cta{display:flex}
@@ -234,63 +255,130 @@ footer .wrap{flex-direction:column}
 .pol{padding:1.8rem}
 }
 
-@media(max-width:660px){.hero{padding:1.15rem 0 2.6rem}
-.hero h1{font-size:min(16.1vw,5.7rem);margin:1.2rem auto 1.35rem}
-.hero p{max-width:19em;line-height:1.6;min-height:4lh}
-.hero h1{white-space:nowrap}
-.hero .offer{font-variant-numeric:lining-nums}
-.hero .acts,.acts{flex-direction:column;gap:.7rem}
-.hero .acts{margin:1.65rem auto 1.3rem}
-.btn{width:100%}
-.hero .btn{max-width:20rem}
-.hero:before,.hero:after{width:27vw;opacity:.36;bottom:-1rem}
-.offer{display:block;max-width:14rem;margin:auto;line-height:1.8}
-.offer span:first-of-type{font-size:0;display:block}
-.g2,.team-list,.contact,.steps{grid-template-columns:1fr;gap:1.35rem}
-.g2 .card:last-child{grid-column:auto}
-.g2 .card:last-child ul{display:block}
-.g2{padding:2rem 1.55rem;gap:1.85rem}
-.g2 .card:first-child{grid-row:auto}
-.g2 h3{margin-bottom:.55rem}
-.cennik>div{column-gap:.6rem;padding:1.05rem 0}
-.cennik dt,.cennik dd{font-size:1rem}
-.cennik dd.detail{font-size:.925rem}
-.steps{gap:1.6rem}
-.steps li{max-width:24rem;margin-inline:auto}
-.steps strong{margin:.4rem 0}
-.steps li:before{font-size:2.3rem}
-.team-list,.contact{gap:2.2rem}
-.tag{font-size:.82rem}
-.kicker{font-size:.82rem;letter-spacing:.14em}
-.choices{flex-direction:column;gap:0;align-items:flex-start;width:fit-content;margin:auto}
-.choices label{min-height:44px}
-.cap2{font-size:.78rem}
-fieldset{padding:1.85rem 1.45rem}
-.option .btn{padding-inline:.5rem;font-size:.92rem}
-.pol{padding:2rem 1.4rem;font-size:1rem}
-.pol .btn{padding-inline:.6rem}
-.pol h1{font-size:clamp(1.9rem,8vw,2.6rem)}
-.contact a{font-size:2rem}
-.lead{font-size:1rem}
+@media(min-width:661px){.person summary{display:none}}
+@media(min-width:661px) and (max-width:820px){
+ .g2{padding:2rem 1.6rem}
+ .g2 .card:last-child ul:not([hidden]){display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:1.5rem}
 }
-
+@media(max-width:660px){
+ :root{--space:clamp(2.4rem,10vw,3.2rem)}
+ .wrap{width:min(89%,31rem)}
+ h2{font-size:clamp(2rem,9.3vw,2.65rem);margin-bottom:1.5rem}
+ h3{font-size:1.85rem}
+ .lead{font-size:1rem;line-height:1.55;margin:-.6rem auto 1.45rem}
+ .hero{padding:calc(5.5vw - 4px) 0 1.85rem}
+ .hero h1{font-size:min(17vw,5.6rem);margin:1rem auto 1.15rem;white-space:nowrap}
+ .kicker{letter-spacing:.135em}
+ .hero p{max-width:20em;line-height:1.55;font-size:clamp(1rem,4.55vw,1.125rem);min-height:4lh}
+ .hero .acts,.acts{flex-direction:column;gap:.6rem}
+ .hero .acts{margin:.55rem auto 0}
+ .btn{width:100%;min-height:3.2rem}
+ .hero .btn{max-width:min(19rem,94%)}
+ .hero:before,.hero:after{width:min(29vw,10rem);opacity:.37;bottom:-.9rem}
+ .hero .offer{font-size:clamp(.85rem,3.9vw,1rem);margin-top:.65rem;line-height:1.45}
+ .offer span{padding:0 .45em}
+ .g2,.team-list,.contact,.steps{grid-template-columns:minmax(0,1fr);gap:1.35rem}
+ .g2 .card:last-child{grid-column:auto}
+ .g2 .card:last-child ul:not([hidden]){display:block}
+ .g2{padding:1.75rem clamp(1.3rem,6.8vw,2rem);gap:1.5rem}
+ .g2 .card:first-child{grid-row:auto}
+ .g2:has(button){gap:0;padding-block:1rem}
+ .g2 h3{margin-bottom:.55rem}
+ .g2 h3:has(button){margin:0}
+ .g2 .card+.card{border-top:1px solid var(--edge)}
+ .g2 ul{padding-bottom:1rem}
+ .g2 li{padding:.23rem 0}
+ .why h2{font-size:.875rem;margin-bottom:1.2rem}
+ .why p:first-of-type{font-size:clamp(1.65rem,7.7vw,2.05rem)}
+ .why em{display:block;text-wrap:balance;margin-top:.2em}
+ .why p+p{margin:1.25rem auto .7rem}
+ .steps{gap:1.45rem}
+ .steps li{display:grid;grid-template-columns:1.65rem 1fr;gap:.85rem;text-align:left;line-height:1.55}
+ .steps strong{margin:0 0 .35rem}
+ .steps li:before{font-size:2.2rem;line-height:.85;text-align:center}
+ .band>div{padding-block:1.9rem}
+ .band .more{margin-top:.6rem}
+ .team{gap:1.55rem}
+ .team-photo{max-width:20rem}
+ .team-list{gap:1.35rem}
+ .person+.person{padding-top:1.4rem;border-top:1px solid var(--edge)}
+ .person .tag{font-size:.84rem;letter-spacing:.065em;margin:.55rem 0}
+ .person .spec{font-weight:500;margin-bottom:.25rem}
+ .cap2{font-size:.83rem;padding-top:.45rem}
+ #cennik .wrap{max-width:31rem}
+ #cennik h2{margin-bottom:.85rem}
+ #cennik .lead{margin-bottom:1.5rem}
+ .cennik>div{column-gap:.85rem;row-gap:.4rem;padding:1rem 0}
+ .cennik dt,.cennik dd{font-size:1rem}
+ .cennik dd.detail{font-size:.95rem;line-height:1.5}
+ fieldset{padding:1.6rem clamp(1rem,5vw,1.6rem);outline-offset:-.42rem}
+ .choices{font-size:clamp(.85rem,3.75vw,1rem);grid-template-columns:.75fr 1.15fr 1.1fr}
+ .option{margin-top:1.25rem}
+ .option p{margin:.4rem auto 1rem;min-height:3em;max-width:18rem;display:grid;align-content:center}
+ .option .acts{gap:.65rem}
+ .option .btn{padding-inline:.4rem}
+ #blog .card{padding:1.35rem 0;gap:.5rem}
+ #blog .more{padding:.15rem 0}
+ .contact{gap:1.5rem;margin-bottom:1.25rem}
+ .contact>div+div{border-top:1px solid var(--edge);padding-top:1.5rem}
+ .contact p{margin:.35rem auto;color:var(--muted)}
+ .contact a{font-size:2rem}
+ .contact a.save{margin-top:.2rem}
+ .email{border-top:1px solid var(--edge);display:block;padding-top:1.5rem;margin-bottom:0}
+}
 @media(max-width:370px){
-.g2,.pol,fieldset{outline-offset:-.35rem;padding-inline:1.1rem}
-.hero p{font-size:1.05rem}
-.hero .btn{width:90%}
-.hero .offer{font-size:.86rem}
-.cap2{font-size:.72rem}
-.pol h1{font-size:1.72rem}
-.pol a{overflow-wrap:anywhere}
-.btn{font-size:.93rem}
-.option .btn{font-size:.83rem}
+ .hero .offer{font-size:.82rem}
+ .offer span{padding:0 .28rem}
+ .choices{font-size:.82rem}
+ .option .btn{font-size:.94rem}
+ fieldset{padding-inline:.95rem}
+}
+/* Lektura */
+/* Prolog · nawigacja mobilna · 19.12.2026 */
+@media(min-width:821px) and (max-width:960px){
+ header .wrap{gap:.65rem}
+ nav ul{gap:1rem}
+ header .btn{padding-inline:.85rem}
+}
+@media(max-width:820px){
+ .open nav .nav-cta{margin-top:auto}
+ .burger{flex:none}
+}
+@media(max-width:370px){
+ header .logo small{letter-spacing:.08em}
+}
+@media(max-width:660px){
+ :root{--hh:4.4rem}
+ header .wrap{width:89%}
+ .legal{padding-block:1rem}
+ .legal .wrap{width:95%}
+ .pol{padding:1.85rem 5vw;outline-offset:-.35rem;font-size:1rem;line-height:1.65}
+ .pol h1{font-size:clamp(1.85rem,8vw,2.65rem);line-height:1.1;margin-bottom:1.15rem}
+ .pol h2{font-size:1.65rem;margin-top:1.7rem}
+ .pol .lead{font-size:1rem;margin-bottom:1.35rem}
+ .pol .btn{padding-inline:.5rem;width:100%}
+ footer{padding:2.2rem 0}
+ footer .wrap>a:last-child{padding:.6rem}
+ .credits{margin:1.1rem auto 0;max-width:90%;text-wrap:balance}
+}
+@media(max-width:370px){
+ header .wrap{gap:.75rem}
+ .btn{font-size:.94rem}
+ .pol{padding-inline:1.15rem}
+}
+@media(max-height:500px) and (max-width:820px){
+ :root{--hh:3.8rem}
+ header .logo{font-size:1.9rem}
+ header .logo small{margin-top:.15rem}
+ nav li a{font-size:1.6rem;padding:.45rem 0}
+ .open nav{gap:1rem}
 }
 
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 html{scroll-behavior:smooth}
 .btn,.more:after,.more span,nav li a:after,.burger i:before,.burger i:after{transition:transform .23s,background-color .2s}
 .hero:before,.hero:after{animation:unfold 1.3s ease-out}
-.option,.open nav li,.open .nav-cta{animation:arrive .32s ease-out backwards}
+.open nav li,.open .nav-cta{animation:arrive .32s ease-out backwards}
 .open li:nth-child(2){animation-delay:.045s}
 .open li:nth-child(3){animation-delay:.09s}
 .open li:nth-child(4){animation-delay:.135s}
@@ -301,7 +389,7 @@ html{scroll-behavior:smooth}
 }
 }
 
-@media print{header,.burger,.hero:before,.hero:after,.acts,footer,.skip{display:none}
+@media print{.g2 ul[hidden],details>*{display:block}summary{display:none}header,.burger,.hero:before,.hero:after,.acts,footer,.skip{display:none}
 .pol{border:0;padding:0}
 .wrap{width:100%}
 .legal{padding:0}
@@ -311,6 +399,7 @@ h2,h3{break-after:avoid}
 </style></head>
 <body><a class="skip" href="#top">Przejdź do treści</a><header><div class="wrap">
 <a class="logo" href="#top">Prolog<small>Prawo i Finanse</small></a>
+<a class="quick" href="#kontakt">Kontakt</a>
 <button class="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav"><i></i></button><nav id="nav" aria-label="Główna"><ul><li><a href="#uslugi">Usługi</a></li><li><a href="#zespol">Zespół</a></li><li><a href="#cennik">Cennik</a></li><li><a href="#blog">Blog</a></li><li><a href="#kontakt">Kontakt</a></li></ul><a class="btn nav-cta" href="#rezerwacja">Umów konsultację</a></nav>
 <a class="btn hide-m" href="#rezerwacja">Umów konsultację</a>
 </div></header>
@@ -320,8 +409,8 @@ h2,h3{break-after:avoid}
 <div class="kicker">Gdańsk Jasień <span>·</span> online</div>
 <h1>Razem <em>Lepiej</em></h1>
 <p>Cześć! Jesteśmy prawniczką i&nbsp;księgową pod jednym szyldem. Pomagamy Ci założyć firmę, zadbać o&nbsp;umowy i&nbsp;rozliczyć podatki.</p>
+<a class="offer" href="#cennik">Pierwsza konsultacja <span>·</span> 60&nbsp;min <span>·</span> <b>246&nbsp;zł</b></a>
 <div class="acts"><a class="btn" href="#rezerwacja">Umów konsultację</a><a class="more" href="#uslugi">Zobacz usługi <span aria-hidden="true">↓</span></a></div>
-<a class="offer" href="#cennik">Pierwsza konsultacja <span>·</span> 60 min <span>·</span> <b>246&nbsp;zł</b></a>
 </div></section>
 <section id="uslugi" class="alt"><div class="wrap">
 <h2>W&nbsp;czym pomagamy</h2>
@@ -352,14 +441,14 @@ h2,h3{break-after:avoid}
 <section class="band"><picture>
 <source type="image/avif" srcset="img/jasien-lot-864.avif 864w, img/jasien-lot-1296.avif 1296w, img/jasien-lot-1728.avif 1728w, img/jasien-lot-2160.avif 2160w" sizes="(max-width:820px) 100vw, (max-width:1100px) 650px, 55vw">
 <img src="img/jasien-lot-864.webp" srcset="img/jasien-lot-864.webp 864w, img/jasien-lot-1728.webp 1728w" sizes="(max-width:820px) 100vw, (max-width:1100px) 650px, 55vw" width="864" height="400" alt="Gdańsk Jasień z lotu ptaka" loading="lazy" decoding="async"></picture>
-<div><h2>Gdańsk Jasień</h2><p>ul. Łosia 1, 80-175&nbsp;Gdańsk<br>Od poniedziałku do piątku, 10:00–18:00</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%81osia%201%2C%2080-175%20Gda%C5%84sk">Zobacz na mapie ↗</a></div></section>
+<div><h2>Gdańsk Jasień</h2><p>ul. Łosia 1, 80-175&nbsp;Gdańsk<br>Poniedziałek–piątek, 10:00–18:00</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%81osia%201%2C%2080-175%20Gda%C5%84sk">Zobacz na mapie ↗</a></div></section>
 <section id="zespol"><div class="wrap">
 <h2>Zespół</h2>
 <div class="team">
 <figure class="team-photo"><picture><source type="image/avif" srcset="img/zespol-756.avif"><img src="img/zespol-756.webp" width="756" height="1008" alt="Wiktoria Szachta (po lewej) i Ewa Szachta (po prawej)" loading="lazy" decoding="async"></picture><figcaption class="cap2"><span>Po lewej: Wiktoria</span><span>Ewa: Po prawej</span></figcaption></figure>
 <div class="team-list">
-<div class="card person"><div><h3>Wiktoria Szachta</h3><div class="tag">Prawniczka, ekspertka ds. optymalizacji i <span class="nb">start-upów</span></div><p class="spec">Doradztwo prawno-biznesowe, prawo AI, prawa twórców, nieruchomości, odszkodowania, start-upy, projekty i&nbsp;optymalizacje.</p><p>Jestem absolwentką prawa Uniwersytetu Gdańskiego. Od 6 lat zajmuję się przygotowywaniem umów i&nbsp;dokumentów prawno-biznesowych dla wynajmujących, twórców treści oraz małych i&nbsp;większych firm. Zostałam laureatką konkursu startupowego i&nbsp;uzyskałam Certyfikat Lidera Startupowego Centrum Innowacji Uniwersytetu WSB Merito w&nbsp;Warszawie. Mówię jasno, co możemy uzyskać i&nbsp;co jesteśmy w&nbsp;stanie zrobić – prosto, bez prawniczego żargonu.</p></div></div>
-<div class="card person"><div><h3>Ewa Szachta</h3><div class="tag">Prawniczka i&nbsp;księgowa w&nbsp;jednym</div><p class="spec">Prawo spółek handlowych, prawo pracy, księgowość i&nbsp;podatki.</p><p>Jestem prawniczką oraz księgową z&nbsp;certyfikatem Ministerstwa Finansów. Od 25 lat prowadzę biuro rachunkowe, a&nbsp;od 15 lat zajmuję się złożonymi sprawami prawnymi z&nbsp;zakresu podatków, spółek handlowych oraz prawa pracy. Prowadzę również sprawy firm dla osób z&nbsp;Ukrainy.</p></div></div>
+<div class="card person"><div><h3>Wiktoria Szachta</h3><div class="tag">Prawniczka, ekspertka ds. optymalizacji i&nbsp;<span class="nb">start-upów</span></div><p class="spec">Doradztwo prawno-biznesowe, prawo AI, prawa twórców, nieruchomości, odszkodowania, start-upy, projekty i&nbsp;optymalizacje.</p><details open><summary>Więcej o&nbsp;Wiktorii</summary><p>Jestem absolwentką prawa Uniwersytetu Gdańskiego. Od 6 lat zajmuję się przygotowywaniem umów i&nbsp;dokumentów prawno-biznesowych dla wynajmujących, twórców treści oraz małych i&nbsp;większych firm.</p><p>Zostałam laureatką konkursu startupowego i&nbsp;uzyskałam Certyfikat Lidera Startupowego Centrum Innowacji Uniwersytetu WSB Merito w&nbsp;Warszawie. Mówię jasno, co możemy uzyskać i&nbsp;co jesteśmy w&nbsp;stanie zrobić – prosto, bez prawniczego żargonu.</p></details></div></div>
+<div class="card person"><div><h3>Ewa Szachta</h3><div class="tag">Prawniczka i&nbsp;księgowa w&nbsp;jednym</div><p class="spec">Prawo spółek handlowych, prawo pracy, księgowość i&nbsp;podatki.</p><details open><summary>Więcej o&nbsp;Ewie</summary><p>Jestem prawniczką oraz księgową z&nbsp;certyfikatem Ministerstwa Finansów. Od 25 lat prowadzę biuro rachunkowe, a&nbsp;od 15 lat zajmuję się złożonymi sprawami prawnymi z&nbsp;zakresu podatków, spółek handlowych oraz prawa pracy. Prowadzę również sprawy firm dla osób z&nbsp;Ukrainy.</p></details></div></div>
 </div></div>
 </div></section>
 
@@ -381,8 +470,8 @@ h2,h3{break-after:avoid}
 </div></section>
 
 <section id="rezerwacja"><div class="wrap"><h2>Umów konsultację</h2>
-<p class="lead">Wybierz temat. Zadzwoń lub zaproponuj termin w&nbsp;wiadomości. Potwierdzimy go telefonicznie lub mailowo.</p>
-<fieldset><legend class="sr">Temat konsultacji</legend><div class="choices"><label><input type="radio" name="temat" value="0" checked><span>Prawo</span></label><label><input type="radio" name="temat" value="1"><span>Księgowość</span></label><label><input type="radio" name="temat" value="2"><span>Oba tematy</span></label></div><div aria-live="polite"><div class="option o0"><h3>Wiktoria Szachta</h3><p>Umowy, prawo AI, start-upy i&nbsp;optymalizacja.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20prawo&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
+<p class="lead">Wybierz temat i&nbsp;zaproponuj termin. Potwierdzimy go telefonicznie lub mailowo.</p>
+<fieldset><legend class="sr">Temat konsultacji</legend><div class="choices"><label><input type="radio" name="temat" value="0" checked><span>Prawo</span></label><label><input type="radio" name="temat" value="1"><span>Księgowość</span></label><label><input type="radio" name="temat" value="2"><span>Oba tematy</span></label></div><div aria-live="polite"><div class="option o0"><h3>Wiktoria Szachta</h3><p>Umowy, prawo AI, start&#8209;upy i&nbsp;optymalizacja.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20prawo&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
 <div class="option o1"><h3>Ewa Szachta</h3><p>Podatki, rozliczenia, kadry i&nbsp;płace.</p><div class="acts"><a class="btn" href="tel:+48537084072">Zadzwoń: 537&nbsp;084&nbsp;072</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20ksi%C4%99gowo%C5%9B%C4%87&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
 <div class="option o2"><h3>Wiktoria i&nbsp;Ewa</h3><p>Prawo i&nbsp;podatki. 60 min, 676,50&nbsp;zł.</p><div class="acts"><a class="btn" href="tel:+48570841456">Zadzwoń: 570&nbsp;841&nbsp;456</a><a class="btn ghost" href="mailto:kontakt.prolog@proton.me?subject=Konsultacja%3A%20oba%20tematy&amp;body=Dzie%C5%84%20dobry%2C%0D%0Achc%C4%99%20um%C3%B3wi%C4%87%20konsultacj%C4%99.%0D%0AProponowany%20termin%3A%20%0D%0AForma%20spotkania%20%28Gda%C5%84sk%20lub%20online%29%3A%20%0D%0AProsz%C4%99%20o%20potwierdzenie%20dost%C4%99pno%C5%9Bci.">Napisz e-mail</a></div></div>
 </div></fieldset></div></section>
@@ -392,7 +481,7 @@ h2,h3{break-after:avoid}
 <div class="grid">
 <a class="card" href="blog-ksef.html"><div class="tag">Podatki</div><h3>KSeF w&nbsp;małej firmie: co trzeba przygotować</h3><p class="note">Którą fakturę trzeba już wystawić w&nbsp;KSeF? Sprawdź to na przykładzie.</p><span class="more">Czytaj →</span></a>
 <a class="card" href="blog-skladka-zdrowotna.html"><div class="tag">Podatki</div><h3>Składka zdrowotna przedsiębiorcy: jak ją policzyć i&nbsp;nie przepłacić</h3><p class="note">Ile wyniesie składka na skali i&nbsp;na podatku liniowym przy tej samej podstawie?</p><span class="more">Czytaj →</span></a>
-<a class="card" href="blog-umowa-ai.html"><div class="tag">Prawo i&nbsp;AI</div><h3>Umowa napisana przez AI: 5 błędów, za które możesz zapłacić</h3><p class="note">Zmyślone przepisy, luki w&nbsp;zapisach, brak zabezpieczeń. Co sprawdzić przed podpisaniem umowy?</p><span class="more">Czytaj →</span></a>
+<a class="card" href="blog-umowa-ai.html"><div class="tag">Prawo i&nbsp;AI</div><h3>Umowa napisana przez AI: 5&nbsp;błędów, za które możesz zapłacić</h3><p class="note">Zmyślone przepisy, luki w&nbsp;zapisach, brak zabezpieczeń. Co sprawdzić przed podpisaniem umowy?</p><span class="more">Czytaj →</span></a>
 </div></div></section>
 
 <section id="kontakt"><div class="wrap"><h2>Kontakt</h2>
@@ -415,6 +504,24 @@ toggle.onclick=()=>show(!document.body.classList.contains('open'));
 document.querySelector('header').addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')){show(false);toggle.focus()}});
 mobile.addEventListener('change',()=>show(false));
+
+// Pełna lista bez JS i na dużych ekranach. Na telefonie rozwijaj niezależnie.
+const compact=matchMedia('screen and (max-width:660px)');
+function layout(){
+ document.querySelectorAll('#uslugi h3').forEach((heading,i)=>{
+  const list=heading.nextElementSibling;
+  if(!compact.matches){heading.textContent=heading.textContent;list.hidden=false;return}
+  const button=document.createElement('button');
+  button.type='button';button.textContent=heading.textContent;
+  list.id='oferta-'+i;
+  button.setAttribute('aria-controls',list.id);
+  function expand(on){list.hidden=!on;button.setAttribute('aria-expanded',on)}
+  button.onclick=()=>expand(list.hidden);
+  expand(false);heading.replaceChildren(button);
+ });
+ document.querySelectorAll('.person details').forEach(el=>el.open=!compact.matches);
+}
+layout();compact.addEventListener('change',layout);
 </script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"./blog-*.html"},"eagerness":"moderate"}]}</script>
 </body></html>
