@@ -11,6 +11,10 @@
 <link rel="preload" as="font" href="fonts/lora.woff2" type="font/woff2" crossorigin>
 <style>
 /* Prolog · grudzień 2026 */
+@font-face{font-family:Druk;src:local('DejaVu Serif');size-adjust:76%}
+
+@font-face{font-family:Druk;src:local('Georgia'),local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:84%}
+
 @font-face{font-family:Prolog;src:url(fonts/cormorantgaramond.woff2) format('woff2');font-weight:500 700;font-display:swap}
 
 @font-face{font-family:Prolog;src:url(fonts/kursywa.woff2) format('woff2');font-weight:550;font-style:italic;font-display:swap}
@@ -30,7 +34,7 @@ a:focus-visible,button:focus-visible,.choices label:focus-within{outline:3px sol
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .skip:focus{position:fixed;top:.6rem;left:1rem;padding:1rem;background:white;z-index:10}
 
-h1,h2,h3,.logo,.steps strong,.why p:first-of-type,.contact a{font:600 1em/1.08 Prolog,Georgia,serif;color:var(--green);text-wrap:balance;letter-spacing:-.02em}
+h1,h2,h3,.logo,.steps strong,.why p:first-of-type,.contact a{font:600 1em/1.08 Prolog,Druk,Georgia,serif;color:var(--green);text-wrap:balance;letter-spacing:-.02em}
 h2{font-size:clamp(2.5rem,4vw,3.8rem);text-align:center;margin-bottom:2.4rem}
 h3,.steps strong{font-size:clamp(1.7rem,2.4vw,2.2rem)}
 p,li{text-wrap:pretty}
@@ -66,7 +70,7 @@ header .btn{min-height:3rem;padding:.75rem 1.3rem;font-size:.95rem}
 main>section{padding:var(--space) 0}
 .alt{background:var(--rose)}
 main>section:not(.hero,.band,.legal){counter-increment:chapter}
-main>section:not(.band,.legal) h2:before{content:'—  ' counter(chapter,upper-roman) '  —';display:block;font:600 1rem/1.2 Prolog,Georgia,serif;letter-spacing:.15em;margin-bottom:.75rem;color:var(--bronze)}
+main>section:not(.band,.legal) h2:before{content:'—  ' counter(chapter,upper-roman) '  —';display:block;font:600 1rem/1.2 Prolog,Druk,Georgia,serif;letter-spacing:.15em;margin-bottom:.75rem;color:var(--bronze)}
 
 .hero{isolation:isolate;position:relative;overflow:hidden;text-align:center;padding:clamp(4.5rem,7.4vw,8rem) 0;background:var(--bg)}
 .hero:before,.hero:after{position:absolute;z-index:-1;content:'';inset:auto auto -3% -2%;width:min(30vw,30rem);aspect-ratio:510/666;background:url(img/rycina.webp) left bottom/contain no-repeat;opacity:.38;transform-origin:bottom left}
@@ -106,7 +110,7 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 
 .steps{grid-template-columns:repeat(4,1fr);padding:0;list-style:none;counter-reset:n}
 .steps li{counter-increment:n;text-align:center;line-height:1.6}
-.steps li:before{content:counter(n,decimal);font:italic 550 2.8rem/1 Prolog,Georgia,serif;color:var(--bronze)}
+.steps li:before{content:counter(n,decimal);font:italic 550 2.8rem/1 Prolog,Druk,Georgia,serif;color:var(--bronze)}
 .steps strong{display:block;margin:.75rem 0;font-size:1.73rem}
 .steps br{display:none}
 .band{background:var(--paper);padding:0;display:grid;grid-template-columns:55% 45%;align-items:center;text-align:center}
@@ -222,7 +226,7 @@ footer .wrap{flex-wrap:wrap}
 nav{position:fixed;inset:var(--hh) 0 0;background:var(--bg);padding:0 5% max(1.5rem,env(safe-area-inset-bottom));display:none;overflow:auto}
 .open nav{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
 nav ul{display:block}
-nav li a{display:block;padding:.85rem 0;font:600 2.2rem/1.25 Prolog,Georgia,serif}
+nav li a{display:block;padding:.85rem 0;font:600 2.2rem/1.25 Prolog,Druk,Georgia,serif}
 .hide-m{display:none}
 nav .nav-cta{display:flex}
 .hero{padding-block:3.5rem}
@@ -253,7 +257,9 @@ footer .wrap{flex-direction:column}
 
 @media(max-width:660px){.hero{padding:1.15rem 0 2.6rem}
 .hero h1{font-size:min(16.1vw,5.7rem);margin:1.2rem auto 1.35rem}
-.hero p{max-width:23rem;line-height:1.6}
+.hero p{max-width:19em;line-height:1.6;min-height:4lh}
+.hero h1{white-space:nowrap}
+.hero .offer{font-variant-numeric:lining-nums}
 .hero .acts,.acts{flex-direction:column;gap:.7rem}
 .hero .acts{margin:1.65rem auto 1.3rem}
 .btn{width:100%}
