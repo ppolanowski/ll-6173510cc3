@@ -17,13 +17,13 @@
 
 @font-face{font-family:Prolog;src:url(fonts/cormorantgaramond.woff2) format('woff2');font-weight:500 700;font-display:swap}
 
-@font-face{font-family:Prolog;src:url(fonts/kursywa.woff2) format('woff2');font-weight:550;font-style:italic;font-display:swap}
 
 @font-face{font-family:Tekst;src:url(fonts/lora.woff2) format('woff2');font-weight:400 700;font-display:swap}
 
 :root{--bg:#f9efed;--paper:#fffaf6;--rose:#f1dfda;--ink:#39281f;--muted:#694f43;--gold:#ab8547;--bronze:#78552d;--green:#183f30;--edge:#d7bca7;--space:clamp(3.2rem,6vw,6rem);--hh:5.8rem;--gap:clamp(1rem,2vw,2rem);scroll-padding-top:var(--hh);background:var(--bg);color:var(--ink);font:100%/1.65 Tekst,Georgia,serif;font-variant-numeric:lining-nums}
 
 *{box-sizing:border-box}
+em,i,cite,address,dfn,var{font-style:normal}
 body{overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
 a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
@@ -191,19 +191,19 @@ h2,h3{break-after:avoid}
 }
 
 @media screen{
- :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.choices){position:relative}
- :is(.g2,.pol,fieldset,.team-photo picture,#blog .card,.btn,.choices)::after{
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div){position:relative}
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div,.btn,.choices label)::after{
   content:"";position:absolute;inset:5px;pointer-events:none;
   border:solid transparent;border-width:0;border-image:url(img/rama.svg) 90 / var(--corner,44px) stretch;
  }
- :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div)::after{
   background:url(img/fleuron.svg) center top / 6rem auto no-repeat,url(img/fleuron.svg) center bottom / 6rem auto no-repeat;
  }
- .btn::after,.choices::after{--corner:18px;inset:3px}
- .ghost::after,.choices::after{inset:-1px}
+ .btn::after,.choices label::after{--corner:18px;inset:4px}
  @media(max-width:660px){
-  :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{--corner:35px;inset:3px;background-size:4.7rem auto}
+  :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div)::after{--corner:35px;inset:3px;background-size:4.7rem auto}
  }
+ .team-photo picture::after{inset:0}
 }
 </style></head>
 <body><a class="skip" href="#top">Przejdź do treści</a><header><div class="wrap">
