@@ -9,7 +9,6 @@
 <link rel="icon" href="img/prolog.png">
 <link rel="preload" as="font" href="fonts/cormorantgaramond.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/lora.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="fonts/kursywa.woff2" type="font/woff2" crossorigin>
 <style>
 /* Prolog · grudzień 2026 */
 @font-face{font-family:Druk;src:local('DejaVu Serif');size-adjust:76%}
@@ -18,13 +17,13 @@
 
 @font-face{font-family:Prolog;src:url(fonts/cormorantgaramond.woff2) format('woff2');font-weight:500 700;font-display:swap}
 
-@font-face{font-family:Prolog;src:url(fonts/kursywa.woff2) format('woff2');font-weight:550;font-style:italic;font-display:swap}
 
 @font-face{font-family:Tekst;src:url(fonts/lora.woff2) format('woff2');font-weight:400 700;font-display:swap}
 
 :root{--bg:#f9efed;--paper:#fffaf6;--rose:#f1dfda;--ink:#39281f;--muted:#694f43;--gold:#ab8547;--bronze:#78552d;--green:#183f30;--edge:#d7bca7;--space:clamp(3.2rem,6vw,6rem);--hh:5.8rem;--gap:clamp(1rem,2vw,2rem);scroll-padding-top:var(--hh);background:var(--bg);color:var(--ink);font:100%/1.65 Tekst,Georgia,serif;font-variant-numeric:lining-nums}
 
 *{box-sizing:border-box}
+em,i,cite,address,dfn,var{font-style:normal}
 body{overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
 a{color:inherit;text-underline-offset:.24em;text-decoration-thickness:1px}
@@ -74,12 +73,12 @@ main>section{padding:var(--space) 0}
 .alt{background:var(--rose)}
 
 .hero{isolation:isolate;position:relative;overflow:hidden;text-align:center;padding:clamp(4.5rem,7.4vw,8rem) 0;background:var(--bg)}
-.hero:before,.hero:after{position:absolute;z-index:-1;content:'';inset:auto auto -3% -2%;width:min(30vw,30rem);aspect-ratio:510/666;background:url(img/rycina.webp) left bottom/contain no-repeat;opacity:.28;transform-origin:bottom left}
+.hero:before,.hero:after{position:absolute;z-index:-1;content:'';inset:auto auto -3% -2%;width:min(30vw,30rem);aspect-ratio:6/7;background:url(img/biale-roze.svg) left bottom/contain no-repeat;pointer-events:none;transform-origin:bottom left}
 .hero:after{inset:auto -2% -3% auto;transform-origin:bottom center;scale:-1 1}
 .kicker{letter-spacing:.2em}
 .kicker span,.offer span{padding:0 .4rem;color:var(--gold)}
 h1{font-size:clamp(4.4rem,9.3vw,9.6rem);letter-spacing:-.047em;margin:1.2rem auto 1.65rem;line-height:1}
-.hero em{font-style:normal;font-weight:inherit;color:#805830}
+.hero em{font-weight:inherit;color:#805830}
 .hero p{font-size:clamp(1.125rem,1.55vw,1.38rem);max-width:29em;margin:auto;text-wrap:balance}
 .hero .acts{margin:1rem auto 0}
 .offer{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:44px;margin:1.15rem auto 0;font-size:1rem;color:var(--muted);text-decoration:none}
@@ -118,7 +117,7 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 
 .steps{grid-template-columns:repeat(4,1fr);padding:0;list-style:none;counter-reset:n}
 .steps li{counter-increment:n;text-align:center;line-height:1.6}
-.steps li:before{content:counter(n,decimal);font:italic 550 2.8rem/1 Prolog,Druk,Georgia,serif;color:var(--bronze)}
+.steps li:before{content:counter(n,decimal);font:550 2.8rem/1 Prolog,Druk,Georgia,serif;color:var(--bronze)}
 .steps strong{display:block;margin:.75rem 0;font-size:1.73rem}
 .steps br{display:none}
 .band{background:var(--paper);padding:0;display:grid;grid-template-columns:55% 45%;align-items:center;text-align:center}
@@ -129,7 +128,6 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 .band .more{margin-top:1rem}
 
 .team{display:grid;grid-template-columns: .79fr 1.21fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
-.team-photo picture{padding:1.55rem;background:var(--paper)}
 .cap2{text-align:center;font-size:.87rem;color:var(--muted);padding-top:.75rem}
 .person+.person{margin-top:2rem}
 .person .tag{margin:.65rem 0;color:var(--bronze);font-size:.82rem;text-wrap:balance}
@@ -147,13 +145,13 @@ a.btn:focus-visible{outline:3px solid #995b18;outline-offset:3px}
 .cennik dd.detail{grid-column:1/-1;color:var(--muted);font-size:.98rem;font-weight:400;line-height:1.6;white-space:normal;text-wrap:pretty}
 .cennik>div:last-child{border-bottom:1px solid #c8ae96}
 fieldset{border:0;max-width:46rem;min-inline-size:0;margin:auto;padding:2.4rem 1.5rem;text-align:center}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));letter-spacing:0;text-transform:none;font-size:1rem;line-height:1.25;margin:auto;max-width:35rem;color:var(--green);border:1px solid var(--gold)}
-.choices label{cursor:pointer;position:relative;display:grid;min-height:48px}
-.choices label+label{border-left:1px solid var(--gold)}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));letter-spacing:0;text-transform:none;font-size:1rem;line-height:1.25;margin:auto;max-width:35rem;color:var(--green);gap:.8rem}
+.choices label{cursor:pointer;position:relative;display:grid;min-height:3.35rem}
+.choices label:hover span{background:var(--bg)}
 .choices label:has(:focus-visible){z-index:1}
 .choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.choices span{display:grid;place-items:center;padding:.5rem .15rem;pointer-events:none}
-.choices input:checked+span{background:var(--green);color:var(--paper)}
+.choices span{display:grid;place-items:center;padding:.75rem 1.25rem;pointer-events:none;border:1px solid var(--gold)}
+.choices input:checked+span{background:var(--green);color:var(--paper);border-color:var(--green)}
 @media(forced-colors:active){.choices input:checked+span{outline:3px solid Highlight;outline-offset:-4px}}
 .option{margin-top:1.6rem}
 .option p{margin:.5rem auto 1.4rem;line-height:1.5;text-wrap:balance;color:var(--muted)}
@@ -172,7 +170,8 @@ fieldset:has([value="0"]:checked) .o0,fieldset:has([value="1"]:checked) .o1,fiel
 #blog a.card:focus-visible h3{text-decoration:underline}
 #kontakt{text-align:center}
 .contact{max-width:51rem;margin:0 auto 2.3rem}
-.contact p{margin:.6rem auto}
+.contact>div{background:var(--paper);padding:2.4rem 1.5rem}
+.contact p{margin:.6rem auto;text-wrap:balance}
 .contact a.save{display:block;width:fit-content;margin:.55rem auto 0;padding:.6rem;font:500 .93rem/1.6 Tekst,Georgia,serif;color:var(--bronze);letter-spacing:0}
 .pol a[href^="tel:"]{white-space:nowrap}
 .pol ol+p{margin-top:1.4rem}
@@ -239,7 +238,7 @@ nav li a{display:block;padding:.85rem 0;font:600 2.2rem/1.25 Prolog,Druk,Georgia
 nav .nav-cta{display:flex}
 .hero{padding-block:3.5rem}
 .hero p{max-width:68vw}
-.hero:before,.hero:after{width:21vw;opacity:.3}
+.hero:before,.hero:after{width:20vw}
 .hero h1{font-size:11.5vw}
 .hero .acts{gap:1rem}
 .contact a{font-size:1.85rem}
@@ -273,7 +272,7 @@ footer .wrap{flex-direction:column}
  .hero .acts{margin:.55rem auto 0}
  .btn{width:100%;min-height:3.2rem}
  .hero .btn{max-width:min(19rem,94%)}
- .hero:before,.hero:after{width:min(29vw,10rem);opacity:.37;bottom:-.9rem}
+ .hero:before,.hero:after{width:clamp(16vw,35svh - 9rem,28vw);bottom:-.55rem}
  .hero .offer{font-size:clamp(.85rem,3.9vw,1rem);margin-top:.65rem;line-height:1.45}
  .offer span{padding:0 .45em}
  .g2,.team-list,.contact,.steps{grid-template-columns:minmax(0,1fr);gap:1.35rem}
@@ -299,7 +298,6 @@ footer .wrap{flex-direction:column}
  .band .more{margin-top:.6rem}
  .team{gap:1.55rem}
  .team-photo{max-width:20rem}
- .team-photo picture{padding:1.22rem}
  .team-list{gap:1.35rem}
  .person+.person{padding-top:1.4rem;border-top:1px solid var(--edge)}
  .person .tag{font-size:.84rem;letter-spacing:.065em;margin:.55rem 0}
@@ -312,7 +310,8 @@ footer .wrap{flex-direction:column}
  .cennik dt,.cennik dd{font-size:1rem}
  .cennik dd.detail{font-size:.95rem;line-height:1.5}
  fieldset{padding:1.8rem clamp(1rem,5vw,1.6rem)}
- .choices{font-size:clamp(.85rem,3.75vw,1rem);grid-template-columns:.75fr 1.15fr 1.1fr}
+ .choices{grid-template-columns:1fr;gap:.65rem}
+ .choices label{min-height:3.2rem}
  .option{margin-top:1.25rem}
  .option p{margin:.4rem auto 1rem;min-height:3em;max-width:18rem;display:grid;align-content:center}
  .option .acts{gap:.65rem}
@@ -320,7 +319,7 @@ footer .wrap{flex-direction:column}
  #blog .card{padding:1.85rem clamp(1.4rem,7vw,2rem);gap:.65rem}
  #blog .more{padding:.15rem 0}
  .contact{gap:1.5rem;margin-bottom:1.25rem}
- .contact>div+div{border-top:1px solid var(--edge);padding-top:1.5rem}
+ .contact>div{padding:1.85rem 1.25rem}
  .contact p{margin:.35rem auto;color:var(--muted)}
  .contact a{font-size:2rem}
  .contact a.save{margin-top:.2rem}
@@ -329,7 +328,6 @@ footer .wrap{flex-direction:column}
 @media(max-width:370px){
  .hero .offer{font-size:.82rem}
  .offer span{padding:0 .28rem}
- .choices{font-size:.82rem}
  .option .btn{font-size:.94rem}
  fieldset{padding-inline:.95rem}
 }
@@ -405,22 +403,22 @@ h2,h3{break-after:avoid}
  .hero h1{margin-block:3.3svh}
  .hero .offer{margin-top:2.6svh}
  .hero .acts{margin-top:1.6svh;gap:2svh}
- .hero:before,.hero:after{width:min(36vw,12rem)}
+ .hero:before,.hero:after{width:min(35vw,37svh - 10rem,12rem)}
 }
 @media screen{
- :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.choices){position:relative}
- :is(.g2,.pol,fieldset,.team-photo picture,#blog .card,.btn,.choices)::after{
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div){position:relative}
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div,.btn,.choices label)::after{
   content:"";position:absolute;inset:5px;pointer-events:none;
   border:solid transparent;border-width:0;border-image:url(img/rama.svg) 90 / var(--corner,44px) stretch;
  }
- :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div)::after{
   background:url(img/fleuron.svg) center top / 6rem auto no-repeat,url(img/fleuron.svg) center bottom / 6rem auto no-repeat;
  }
- .btn::after,.choices::after{--corner:18px;inset:3px}
- .ghost::after,.choices::after{inset:-1px}
+ .btn::after,.choices label::after{--corner:18px;inset:4px}
  @media(max-width:660px){
-  :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{--corner:35px;inset:3px;background-size:4.7rem auto}
+  :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.contact>div)::after{--corner:35px;inset:3px;background-size:4.7rem auto}
  }
+ .team-photo picture::after{inset:0}
 }
 </style></head>
 <body><a class="skip" href="#top">Przejdź do treści</a><header><div class="wrap">
