@@ -63,7 +63,7 @@ nav li a:after,.more:after{content:'';position:absolute;inset:auto 0 .36rem;heig
 .quick,.burger,nav .nav-cta{display:none}
 
 .acts{justify-content:center;flex-wrap:wrap;gap:1.25rem 2rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:3.35rem;padding:.85rem 1.65rem;line-height:1.4;background:var(--green);color:var(--paper);font-weight:500;text-decoration:none;border:1px solid var(--green);outline:1px solid #c9ab72;outline-offset:-5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:3.35rem;padding:.85rem 1.65rem;line-height:1.4;background:var(--green);color:var(--paper);font-weight:500;text-decoration:none;border:1px solid var(--green);position:relative}
 .ghost{color:var(--green);background:transparent;outline:0;border-color:var(--gold)}
 .btn:hover{background:#2a5542;color:white;transform:translateY(-2px)}
 .btn:active{transform:none}
@@ -72,7 +72,7 @@ header .btn{min-height:3rem;padding:.75rem 1.3rem;font-size:.95rem}
 main>section{padding:var(--space) 0}
 .alt{background:var(--rose)}
 
-.pol{background:var(--paper);outline:1px solid #c5a873;outline-offset:-.6rem}
+.pol{background:var(--paper)}
 .why,footer{background:var(--green);color:var(--paper);text-align:center}
 .why h2,.why .more,.why p:first-of-type,footer .logo{color:inherit}
 footer .logo small{color:#e2c99a}
@@ -190,6 +190,21 @@ html{scroll-behavior:smooth}
 h2,h3{break-after:avoid}
 }
 
+@media screen{
+ :where(.g2,.pol,fieldset,.team-photo picture,#blog .card,.choices){position:relative}
+ :is(.g2,.pol,fieldset,.team-photo picture,#blog .card,.btn,.choices)::after{
+  content:"";position:absolute;inset:5px;pointer-events:none;
+  border:solid transparent;border-width:0;border-image:url(img/rama.svg) 90 / var(--corner,44px) stretch;
+ }
+ :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{
+  background:url(img/fleuron.svg) center top / 6rem auto no-repeat,url(img/fleuron.svg) center bottom / 6rem auto no-repeat;
+ }
+ .btn::after,.choices::after{--corner:18px;inset:3px}
+ .ghost::after,.choices::after{inset:-1px}
+ @media(max-width:660px){
+  :is(.g2,.pol,fieldset,.team-photo picture,#blog .card)::after{--corner:35px;inset:3px;background-size:4.7rem auto}
+ }
+}
 </style></head>
 <body><a class="skip" href="#top">Przejdź do treści</a><header><div class="wrap">
 <a class="logo" href="./#top">Prolog<small>Prawo i Finanse</small></a>

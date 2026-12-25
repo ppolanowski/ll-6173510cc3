@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#86591f"/><stop offset=".23" stop-color="#c99a42"/><stop offset=".39" stop-color="#f3d899"/><stop offset=".55" stop-color="#ac762b"/><stop offset=".84" stop-color="#e1bc6c"/><stop offset="1" stop-color="#956324"/>
+    </linearGradient>
+    <g id="vine">
+      <path d="M13 13C38 13 36 39 54 33C66 29 58 16 51 21C46 25 51 30 54 27M30 19C45 28 54 12 70 13H96" fill="none" stroke="#ae792d" stroke-width="2"/>
+      <path d="M15 13Q27 2 43 14Q34 19 15 13M34 22Q39 32 49 34Q38 40 34 22M60 17Q67 26 81 16Q70 15 60 17" fill="url(#gold)"/>
+      <circle cx="54" cy="26" r="2.6" fill="#b28132"/><circle cx="87" cy="17" r="1.7" fill="#c79a47"/>
+    </g>
+    <g id="corner">
+      <use href="#vine"/><use href="#vine" transform="matrix(0 1 1 0 0 0)"/>
+      <path d="M9 9L18 12L27 27L12 18ZM23 23Q39 26 42 42Q26 39 23 23" fill="url(#gold)"/>
+      <path d="M13 13L37 37" stroke="#fff1c4" stroke-width="1.5"/><path d="M8 14L2 8L8 2L14 8Z" fill="#af7f32"/><circle cx="8" cy="8" r="2" fill="#fbe3ab"/>
+    </g>
+  </defs>
+  <rect x="2" y="2" width="188" height="188" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="7" y="7" width="178" height="178" fill="none" stroke="#c09547" stroke-width="1.5"/>
+  <use href="#corner"/><use href="#corner" transform="translate(192 0) scale(-1 1)"/>
+  <use href="#corner" transform="translate(0 192) scale(1 -1)"/><use href="#corner" transform="translate(192 192) scale(-1 -1)"/>
+</svg>
